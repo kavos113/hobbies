@@ -470,5 +470,17 @@
       "name": "Swift",
       "include": []
     }
+  ],
+  ".ml": [
+    {
+      "name": "OCaml",
+      "include": []
+    }
+  ],
+  ".mli": [
+    {
+      "name": "OCaml",
+      "include": []
+    }
   ]
 }

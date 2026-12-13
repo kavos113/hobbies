@@ -1,0 +1,4 @@
+(executable
+ (public_name dentaku-ocaml)
+ (name main)
+ (libraries dentaku_ocaml))

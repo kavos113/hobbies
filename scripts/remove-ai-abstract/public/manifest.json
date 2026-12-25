@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Remove AI Abstract",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Remove AI abstract",
   "content_scripts": [
     {

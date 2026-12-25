@@ -1,16 +1,21 @@
 const CLASS_NAME = 'ULSxyf';
 const JSNAME = 'Ya7sxe';
+const AITEXT = 'AI による概要';
 
 const deleteAIAbstract = (search: HTMLDivElement) => {
   const aiDiv = search.getElementsByClassName(CLASS_NAME);
   Array.from(aiDiv).forEach((e) => {
-    e.remove();
+    if (e.innerHTML.includes(AITEXT)) {
+      e.remove();
+    }
   });
 };
 
 const deleteTopAIAbstract = (main: HTMLDivElement) => {
   const aiDiv = main.querySelector(`div[jsname=${JSNAME}]`);
-  aiDiv?.remove();
+  if (aiDiv && aiDiv.innerHTML.includes(AITEXT)) {
+    aiDiv.remove();
+  }
 };
 
 const search = document.getElementById('search');

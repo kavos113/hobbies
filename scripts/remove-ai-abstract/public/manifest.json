@@ -5,7 +5,7 @@
   "description": "Remove AI abstract",
   "contents_scripts": [
     {
-      "js": ["scripts/main.js"],
+      "js": ["scripts/index.js"],
       "matches": ["https://www.google.com/search*"]
     }
   ]

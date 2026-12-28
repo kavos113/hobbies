@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Remove AI Abstract",
+  "version": "1.0.3",
+  "description": "Remove AI abstract",
+  "content_scripts": [
+    {
+      "js": ["scripts/index.js"],
+      "matches": ["https://www.google.com/search*"]
+    }
+  ]
+}

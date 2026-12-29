@@ -11,3 +11,16 @@ let pp_token fmt = function
   | Token.Eof -> Format.pp_print_string fmt "EOF"
 
 let token = Alcotest.testable pp_token ( = )
+
+let rec pp_op fmt = function
+  | Ast.Add -> Format.pp_print_string fmt "Add"
+  | Ast.Sub -> Format.pp_print_string fmt "Sub"
+  | Ast.Mul -> Format.pp_print_string fmt "Mul"
+  | Ast.Div -> Format.pp_print_string fmt "Div"
+
+let rec pp_expr fmt = function
+  | Ast.Int n -> Format.fprintf fmt "Int(%d)" n
+  | Ast.Binop (op, e1, e2) ->
+      Format.fprintf fmt "%a(%a, %a)" pp_op op pp_expr e1 pp_expr e2
+
+let expr_test = Alcotest.testable pp_expr ( = )

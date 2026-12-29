@@ -33,6 +33,10 @@ let tokenize lexer =
           Token.Star :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
       | '/' ->
           Token.Slash :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
+      | '(' ->
+          Token.Lparen :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
+      | ')' ->
+          Token.Rparen :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
       | '0' .. '9' ->
           let num, read = scan_num { l with read_pos = l.read_pos + 1 } in
           Token.Int num :: scan { l with pos = read; read_pos = read }

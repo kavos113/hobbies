@@ -4,4 +4,6 @@ type t =
   | Minus
   | Star
   | Slash
+  | Lparen 
+  | Rparen 
   | Eof

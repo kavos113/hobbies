@@ -1,4 +1,5 @@
 {
+  "Agda": "#315665",
   "Assembly": "#6E4C13",
   "Astro": "#ff5a03",
   "C": "#555555",
@@ -27,6 +28,7 @@
   "Julia": "#a270ba",
   "Jupyter Notebook": "#DA5B0B",
   "Kotlin": "#A97BFF",
+  "Lean": "#3d6ac9",
   "LLVM": "#185619",
   "Lua": "#000080",
   "Makefile": "#427819",

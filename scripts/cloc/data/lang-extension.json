@@ -482,5 +482,17 @@
       "name": "OCaml",
       "include": []
     }
+  ],
+  ".lean": [
+    {
+      "name": "Lean",
+      "include": []
+    }
+  ],
+  ".agda": [
+    {
+      "name": "Agda",
+      "include": []
+    }
   ]
 }

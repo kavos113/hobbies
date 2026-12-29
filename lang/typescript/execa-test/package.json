@@ -16,5 +16,12 @@
   "dependencies": {
     "@types/node": "^22.20.1",
     "execa": "^9.6.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.0": ">=7.1.0",
+      "cross-spawn@>=7.0.4 <7.1.0": ">=7.1.0",
+      "cross-spawn@>=7.0.0 <7.1.1": ">=7.1.1"
+    }
   }
 }

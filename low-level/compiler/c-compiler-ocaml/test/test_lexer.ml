@@ -27,7 +27,16 @@ let test_lexer_single_token () =
     [ Lparen; Eof ];
   check (list token) "rparen"
     (Lexer.tokenize (Lexer.lexer_of_string ")"))
-    [ Rparen; Eof ]
+    [ Rparen; Eof ];
+  check (list token) "int keyword"
+    (Lexer.tokenize (Lexer.lexer_of_string "int"))
+    [ K_Int; Eof ];
+  check (list token) "identifier"
+    (Lexer.tokenize (Lexer.lexer_of_string "abc"))
+    [ Ident "abc"; Eof ];
+  check (list token) "identifier with _"
+    (Lexer.tokenize (Lexer.lexer_of_string "abc_def"))
+    [ Ident "abc_def"; Eof ]
 
 let test_lexer_multi_token () =
   check (list token) "single operator"
@@ -41,7 +50,24 @@ let test_lexer_multi_token () =
     [ Int 1; Plus; Int 39; Slash; Int 3; Plus; Plus; Int 356; Star; Int 3; Eof ];
   check (list token) "with paren"
     (Lexer.tokenize (Lexer.lexer_of_string "2 * (3 + 5)"))
-    [ Int 2; Star; Lparen; Int 3; Plus; Int 5; Rparen; Eof ]
+    [ Int 2; Star; Lparen; Int 3; Plus; Int 5; Rparen; Eof ];
+  check (list token) "ident def"
+    (Lexer.tokenize (Lexer.lexer_of_string "int a"))
+    [ K_Int; Ident "a"; Eof ];
+  check (list token) "expression with ident"
+    (Lexer.tokenize (Lexer.lexer_of_string "a + b * (12 - d)"))
+    [
+      Ident "a";
+      Plus;
+      Ident "b";
+      Star;
+      Lparen;
+      Int 12;
+      Minus;
+      Ident "d";
+      Rparen;
+      Eof;
+    ]
 
 let cases =
   [

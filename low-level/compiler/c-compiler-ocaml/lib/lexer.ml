@@ -19,6 +19,18 @@ let rec scan_num l =
     | '0' .. '9' -> scan_num { l with read_pos = l.read_pos + 1 }
     | _ -> (get_num l, l.read_pos)
 
+let rec scan_str l =
+  let get_str lexer =
+    Token.ident_of_string
+      (String.sub lexer.source lexer.pos (lexer.read_pos - lexer.pos))
+  in
+  if l.read_pos >= String.length l.source then (get_str l, l.read_pos)
+  else
+    match l.source.[l.read_pos] with
+    | 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' ->
+        scan_str { l with read_pos = l.read_pos + 1 }
+    | _ -> (get_str l, l.read_pos)
+
 let tokenize lexer =
   let rec scan l =
     if l.pos >= String.length l.source then [ Token.Eof ]
@@ -40,6 +52,9 @@ let tokenize lexer =
       | '0' .. '9' ->
           let num, read = scan_num { l with read_pos = l.read_pos + 1 } in
           Token.Int num :: scan { l with pos = read; read_pos = read }
+      | 'a' .. 'z' | 'A' .. 'Z' | '_' ->
+          let tok, read = scan_str { l with read_pos = l.read_pos + 1 } in
+          tok :: scan { l with pos = read; read_pos = read }
       | _ -> raise Invalid_char
   in
   scan lexer

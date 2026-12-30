@@ -9,6 +9,8 @@ let pp_token fmt = function
   | Token.Lparen -> Format.pp_print_string fmt "Lparen"
   | Token.Rparen -> Format.pp_print_string fmt "Rparen"
   | Token.Eof -> Format.pp_print_string fmt "EOF"
+  | Token.Ident str -> Format.fprintf fmt "Ident(%s)" str
+  | Token.K_Int -> Format.pp_print_string fmt "INT"
 
 let token = Alcotest.testable pp_token ( = )
 

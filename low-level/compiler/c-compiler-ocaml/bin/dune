@@ -1,0 +1,4 @@
+(executable
+ (public_name c-compiler-ocaml)
+ (name main)
+ (libraries c_compiler_ocaml))

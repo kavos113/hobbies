@@ -1,0 +1,3 @@
+(test
+ (name main)
+ (libraries c_compiler_ocaml alcotest))

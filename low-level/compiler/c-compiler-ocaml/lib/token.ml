@@ -13,4 +13,7 @@ type t =
   | K_Int
   | Eof
 
-let ident_of_string str = match str with "int" -> K_Int | _ -> Ident str
+let ident_of_string str =
+  match str with
+  | "int" -> K_Int
+  | _ -> Ident str

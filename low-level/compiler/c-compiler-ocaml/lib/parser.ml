@@ -27,7 +27,9 @@ let rec parse_term tokens =
 
 and parse_mul tokens =
   let lhs, list = parse_term tokens in
-  match list with [] -> raise Syntax_error | _ -> parse_mulop list lhs
+  match list with
+  | [] -> raise Syntax_error
+  | _ -> parse_mulop list lhs
 
 and parse_mulop tokens before_mul =
   match tokens with
@@ -42,7 +44,9 @@ and parse_mulop tokens before_mul =
 
 and parse_add tokens =
   let lhs, list = parse_mul tokens in
-  match list with [] -> raise Syntax_error | _ -> parse_addop list lhs
+  match list with
+  | [] -> raise Syntax_error
+  | _ -> parse_addop list lhs
 
 and parse_addop tokens before_add =
   match tokens with
@@ -64,6 +68,8 @@ and parse_assign tokens =
 
 and parse_expr tokens =
   let expr, rest = parse_assign tokens in
-  match rest with [ Token.Eof ] -> expr | _ -> raise Syntax_error
+  match rest with
+  | [ Token.Eof ] -> expr
+  | _ -> raise Syntax_error
 
 let parse tokens = parse_expr tokens

@@ -1,3 +1,3 @@
 let () =
-  Alcotest.run "dentaku"
+  Alcotest.run "c-compiler"
     [ ("Lexer", Test_lexer.cases); ("Parser", Test_parser.cases) ]

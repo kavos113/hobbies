@@ -45,6 +45,8 @@ let tokenize lexer =
           Token.Star :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
       | '/' ->
           Token.Slash :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
+      | '=' ->
+          Token.Equal :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
       | '(' ->
           Token.Lparen :: scan { l with pos = l.pos + 1; read_pos = l.pos + 1 }
       | ')' ->

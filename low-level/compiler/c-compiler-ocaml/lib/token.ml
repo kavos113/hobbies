@@ -1,12 +1,15 @@
 type t =
   | Int of int
+  | Ident of string
+  (* operators *)
   | Plus
   | Minus
   | Star
   | Slash
+  | Equal
   | Lparen
   | Rparen
-  | Ident of string
+  (* keywords *)
   | K_Int
   | Eof
 

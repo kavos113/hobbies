@@ -36,7 +36,10 @@ let test_lexer_single_token () =
     [ Ident "abc"; Eof ];
   check (list token) "identifier with _"
     (Lexer.tokenize (Lexer.lexer_of_string "abc_def"))
-    [ Ident "abc_def"; Eof ]
+    [ Ident "abc_def"; Eof ];
+  check (list token) "equal"
+    (Lexer.tokenize (Lexer.lexer_of_string "="))
+    [ Equal; Eof ]
 
 let test_lexer_multi_token () =
   check (list token) "single operator"
@@ -52,8 +55,8 @@ let test_lexer_multi_token () =
     (Lexer.tokenize (Lexer.lexer_of_string "2 * (3 + 5)"))
     [ Int 2; Star; Lparen; Int 3; Plus; Int 5; Rparen; Eof ];
   check (list token) "ident def"
-    (Lexer.tokenize (Lexer.lexer_of_string "int a"))
-    [ K_Int; Ident "a"; Eof ];
+    (Lexer.tokenize (Lexer.lexer_of_string "int a = 1"))
+    [ K_Int; Ident "a"; Equal; Int 1; Eof ];
   check (list token) "expression with ident"
     (Lexer.tokenize (Lexer.lexer_of_string "a + b * (12 - d)"))
     [

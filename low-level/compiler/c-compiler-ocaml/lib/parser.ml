@@ -1,12 +1,13 @@
 exception Syntax_error
 
 (*
-  <term>  ::= INT | "(" <add> ")"
-  <mul>   ::= <term> <mulop>
-  <mulop> ::= (NO) | "*" <term> <mulop> | "/" <term> <mulop>
-  <add>   ::= <mul> <addop>
-  <addop> ::= (NO) | "+" <mul> <addop> | "-" <mul> <addop>
-  <expr>  ::= <add> EOF
+  <term>   ::= INT | IDENT | "(" <add> ")"
+  <mul>    ::= <term> <mulop>
+  <mulop>  ::= (NO) | "*" <term> <mulop> | "/" <term> <mulop>
+  <add>    ::= <mul> <addop>
+  <addop>  ::= (NO) | "+" <mul> <addop> | "-" <mul> <addop>
+  <assign> ::= "int" IDENT "=" <add> | <add>
+  <expr>   ::= <assign> EOF
 *)
 
 let rec parse_term tokens =
@@ -15,6 +16,7 @@ let rec parse_term tokens =
   | t :: rest -> (
       match t with
       | Token.Int n -> (Ast.Int n, rest)
+      | Token.Ident name -> (Ast.Var name, rest)
       | Token.Lparen -> (
           let expr, ts = parse_add rest in
           match ts with
@@ -53,8 +55,15 @@ and parse_addop tokens before_add =
   | _ :: _ -> (before_add, tokens)
   | [] -> raise Syntax_error
 
+and parse_assign tokens =
+  match tokens with
+  | Token.K_Int :: Token.Ident name :: Token.Equal :: rest ->
+      let rhs, r = parse_add rest in
+      (Ast.Newvar (name, rhs), r)
+  | _ -> parse_add tokens
+
 and parse_expr tokens =
-  let expr, rest = parse_add tokens in
+  let expr, rest = parse_assign tokens in
   match rest with [ Token.Eof ] -> expr | _ -> raise Syntax_error
 
 let parse tokens = parse_expr tokens

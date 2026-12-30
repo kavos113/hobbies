@@ -8,6 +8,8 @@ exception Syntax_error
   <addop>  ::= (NO) | "+" <mul> <addop> | "-" <mul> <addop>
   <assign> ::= "int" IDENT "=" <add> | <add>
   <expr>   ::= <assign> EOF
+
+  TODO: a = 5 (すでに定義済み)はどうするの
 *)
 
 let rec parse_term tokens =

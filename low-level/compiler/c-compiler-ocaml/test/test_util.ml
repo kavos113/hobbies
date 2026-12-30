@@ -23,7 +23,9 @@ let rec pp_op fmt = function
 
 let rec pp_expr fmt = function
   | Ast.Int n -> Format.fprintf fmt "Int(%d)" n
+  | Ast.Var name -> Format.fprintf fmt "Var(%s)" name
   | Ast.Binop (op, e1, e2) ->
       Format.fprintf fmt "%a(%a, %a)" pp_op op pp_expr e1 pp_expr e2
+  | Ast.Newvar (name, e) -> Format.fprintf fmt "NewVar(%s = %a)" name pp_expr e
 
 let expr_test = Alcotest.testable pp_expr ( = )

@@ -8,3 +8,4 @@ let rec eval = function
       | Sub -> eval e1 - eval e2
       | Mul -> eval e1 * eval e2
       | Div -> eval e1 / eval e2)
+  | _ -> 0

@@ -15,7 +15,14 @@ let test_parser_single_expr () =
     (Binop (Mul, Int 58, Int 93));
   check expr_test "28 / 1340"
     (Parser.parse [ Token.Int 28; Token.Slash; Token.Int 1340; Token.Eof ])
-    (Binop (Div, Int 28, Int 1340))
+    (Binop (Div, Int 28, Int 1340));
+  check expr_test "abc"
+    (Parser.parse [ Token.Ident "abc"; Token.Eof ])
+    (Var "abc");
+  check expr_test "int a = 1"
+    (Parser.parse
+       [ Token.K_Int; Token.Ident "a"; Token.Equal; Token.Int 1; Token.Eof ])
+    (Newvar ("a", Int 1))
 
 let test_parser_multi_expr () =
   check expr_test "2 * (3 + 4)"
@@ -96,7 +103,30 @@ let test_parser_multi_expr () =
          Token.Rparen;
          Token.Eof;
        ])
-    (Binop (Mul, Int 10, Binop (Sub, Int 30, Binop (Mul, Int 4, Int 5))))
+    (Binop (Mul, Int 10, Binop (Sub, Int 30, Binop (Mul, Int 4, Int 5))));
+  check expr_test "int abc = 3 * 5"
+    (Parser.parse
+       [
+         Token.K_Int;
+         Token.Ident "abc";
+         Token.Equal;
+         Token.Int 3;
+         Token.Star;
+         Token.Int 5;
+         Token.Eof;
+       ])
+    (Newvar ("abc", Binop (Mul, Int 3, Int 5)));
+  check expr_test "a + 2 * b"
+    (Parser.parse
+       [
+         Token.Ident "a";
+         Token.Plus;
+         Token.Int 2;
+         Token.Star;
+         Token.Ident "b";
+         Token.Eof;
+       ])
+    (Binop (Add, Var "a", Binop (Mul, Int 2, Var "b")))
 
 let test_parser_syntax_error () =
   let open C_compiler_ocaml.Token in
